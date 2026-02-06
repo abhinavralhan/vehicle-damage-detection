@@ -1,0 +1,41 @@
+# Vehicle Damage Detection Configuration
+
+model:
+  name: yolov8n.pt            # YOLOv8-nano for lightweight CPU inference
+  custom_weights: null         # Path to fine-tuned weights (set after training)
+  input_size: 640              # Input resolution
+
+detection:
+  confidence_threshold: 0.25   # Minimum confidence to keep a detection
+  iou_threshold: 0.45          # NMS IoU threshold
+  max_detections: 100          # Maximum detections per image
+
+# Damage classes for fine-tuning
+# When using pretrained COCO model, we detect vehicles first (car=2, truck=7, bus=5)
+# After fine-tuning on damage dataset, these become the target classes
+damage_classes:
+  0: scratch
+  1: dent
+  2: crack
+  3: broken_glass
+  4: flat_tire
+
+# COCO vehicle class IDs (for pre-training vehicle detection stage)
+vehicle_classes:
+  - 2   # car
+  - 5   # bus
+  - 7   # truck
+
+output:
+  save_annotated: true
+  save_labels: true            # Save detection labels as .txt
+  line_width: 2
+  font_scale: 0.6
+
+# Color palette for damage types (BGR format for OpenCV)
+colors:
+  scratch: [0, 255, 255]       # Yellow
+  dent: [0, 165, 255]          # Orange
+  crack: [0, 0, 255]           # Red
+  broken_glass: [255, 0, 0]    # Blue
+  flat_tire: [255, 0, 255]     # Magenta
